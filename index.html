@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Bangaram ✨</title>
+    <!-- Inline SVG sparkle/heart favicon via data URI -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ec4899' d='M32 56s-22-13.5-22-29c0-7.5 6-13.5 13.2-13.5 4.1 0 7.6 2 8.8 5.2 1.2-3.2 4.7-5.2 8.8-5.2C48 13.5 54 19.5 54 27c0 15.5-22 29-22 29z'/%3E%3Cpath fill='%23fef08a' d='M48 6l2.2 5.8L56 14l-5.8 2.2L48 22l-2.2-5.8L40 14l5.8-2.2z'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* Reset & Base Setup */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            min-height: 100dvh;
+            width: 100%;
+            overflow-x: hidden;
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: #334155;
+            background-color: #f5d0fe;
+            position: relative;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Vibrant, Bright, Airy Full-Viewport Animated Mesh Gradient */
+        .mesh-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f5d0fe 0%, #fbcfe8 30%, #e0e7ff 65%, #bae6fd 100%);
+        }
+
+        .mesh-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(75px);
+            opacity: 0.78;
+            will-change: transform;
+        }
+
+        .blob-1 {
+            width: 65vw;
+            height: 65vw;
+            max-width: 720px;
+            max-height: 720px;
+            top: -15%;
+            left: -12%;
+            background: radial-gradient(circle, #f9a8d4 0%, #fbcfe8 55%, transparent 75%);
+            animation: driftOne 16s ease-in-out infinite alternate;
+        }
+
+        .blob-2 {
+            width: 60vw;
+            height: 60vw;
+            max-width: 680px;
+            max-height: 680px;
+            top: 5%;
+            right: -15%;
+            background: radial-gradient(circle, #ddd6fe 0%, #e0e7ff 55%, transparent 75%);
+            animation: driftTwo 19s ease-in-out infinite alternate;
+        }
+
+        .blob-3 {
+            width: 70vw;
+            height: 70vw;
+            max-width: 760px;
+            max-height: 760px;
+            bottom: -18%;
+            left: 15%;
+            background: radial-gradient(circle, #bae6fd 0%, #e0e7ff 50%, transparent 75%);
+            animation: driftThree 18s ease-in-out infinite alternate;
+        }
+
+        .blob-4 {
+            width: 55vw;
+            height: 55vw;
+            max-width: 600px;
+            max-height: 600px;
+            bottom: 10%;
+            right: -8%;
+            background: radial-gradient(circle, #f5d0fe 0%, #f9a8d4 50%, transparent 75%);
+            animation: driftFour 15s ease-in-out infinite alternate;
+        }
+
+        @keyframes driftOne {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(12vw, 8vh) scale(1.18); }
+        }
+
+        @keyframes driftTwo {
+            0% { transform: translate(0, 0) scale(1.05); }
+            100% { transform: translate(-10vw, 12vh) scale(0.92); }
+        }
+
+        @keyframes driftThree {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-8vw, -10vh) scale(1.15); }
+        }
+
+        @keyframes driftFour {
+            0% { transform: translate(0, 0) scale(0.95); }
+            100% { transform: translate(-12vw, -8vh) scale(1.12); }
+        }
+
+        /* Floating Magical Charms OVER Everything */
+        #charms-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9999;
+            overflow: hidden;
+        }
+
+        .charm {
+            position: fixed;
+            bottom: -48px;
+            user-select: none;
+            pointer-events: none;
+            will-change: transform, opacity;
+            filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.85));
+            animation: floatCharm var(--duration, 14s) linear infinite;
+            animation-delay: var(--delay, 0s);
+        }
+
+        @keyframes floatCharm {
+            0% {
+                transform: translate3d(0, 0, 0) rotate(0deg) scale(0.85);
+                opacity: 0;
+            }
+            10% {
+                opacity: var(--max-opacity, 0.75);
+            }
+            35% {
+                transform: translate3d(var(--sway-1, 18px), -38vh, 0) rotate(12deg) scale(1);
+            }
+            65% {
+                transform: translate3d(var(--sway-2, -16px), -72vh, 0) rotate(-10deg) scale(1.08);
+            }
+            90% {
+                opacity: var(--max-opacity, 0.75);
+            }
+            100% {
+                transform: translate3d(var(--sway-3, 10px), -112vh, 0) rotate(18deg) scale(1.15);
+                opacity: 0;
+            }
+        }
+
+        /* Click Burst Particles */
+        .burst-charm {
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            font-size: 1.35rem;
+            user-select: none;
+            filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.95));
+            animation: burstOut 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes burstOut {
+            0% {
+                transform: translate(-50%, -50%) scale(0.3) rotate(0deg);
+                opacity: 1;
+            }
+            70% {
+                opacity: 0.95;
+            }
+            100% {
+                transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.15) rotate(var(--rot));
+                opacity: 0;
+            }
+        }
+
+        /* Typography Classes */
+        .font-script {
+            font-family: 'Dancing Script', cursive;
+            color: #6b21a8;
+            text-shadow: 0 2px 10px rgba(244, 114, 182, 0.28), 0 0 18px rgba(216, 180, 254, 0.38);
+        }
+
+        /* Bright Frosted White Glassmorphism Panels */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.76);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1.5px solid rgba(255, 255, 255, 0.9);
+            border-radius: 28px;
+            box-shadow:
+                0 20px 50px rgba(168, 85, 247, 0.14),
+                0 8px 24px rgba(244, 114, 182, 0.12),
+                inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        }
+
+        /* Entry Screen (Envelope / Cover) */
+        #cover-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 20;
+            min-height: 100dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            transition: opacity 0.85s cubic-bezier(0.4, 0, 0.2, 1), transform 0.95s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        #cover-screen.is-leaving {
+            opacity: 0;
+            transform: scale(1.12);
+            pointer-events: none;
+        }
+
+        .cover-card {
+            width: 100%;
+            max-width: 460px;
+            padding: 46px 28px;
+            text-align: center;
+            position: relative;
+        }
+
+        @media (min-width: 640px) {
+            .cover-card {
+                padding: 58px 44px;
+            }
+        }
+
+        .crown-motif {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+            animation: gentleBob 3.6s ease-in-out infinite;
+        }
+
+        @keyframes gentleBob {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .cover-title {
+            font-size: clamp(2.85rem, 11vw, 4.15rem);
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 10px;
+        }
+
+        .cover-subtitle {
+            font-size: 0.98rem;
+            font-weight: 400;
+            color: #64748b;
+            letter-spacing: 0.02em;
+            margin-bottom: 34px;
+        }
+
+        /* Soft Glowing Pastel Pink-to-Purple Button */
+        .open-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 15px 38px;
+            border: none;
+            border-radius: 9999px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.02rem;
+            font-weight: 600;
+            color: #ffffff;
+            letter-spacing: 0.02em;
+            cursor: pointer;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f472b6 0%, #c084fc 55%, #9333ea 100%);
+            box-shadow:
+                0 10px 26px rgba(192, 132, 252, 0.42),
+                0 4px 12px rgba(244, 114, 182, 0.35);
+            animation: softPulse 2.8s ease-in-out infinite;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .open-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 70%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.48), transparent);
+            transition: left 0.65s ease;
+        }
+
+        .open-btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow:
+                0 14px 32px rgba(192, 132, 252, 0.55),
+                0 6px 18px rgba(244, 114, 182, 0.45);
+        }
+
+        .open-btn:hover::before {
+            left: 140%;
+        }
+
+        .open-btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        @keyframes softPulse {
+            0%, 100% {
+                box-shadow: 0 10px 26px rgba(192, 132, 252, 0.42), 0 4px 12px rgba(244, 114, 182, 0.32);
+            }
+            50% {
+                box-shadow: 0 12px 34px rgba(192, 132, 252, 0.6), 0 6px 20px rgba(244, 114, 182, 0.48);
+            }
+        }
+
+        /* Letter Screen */
+        #letter-screen {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            min-height: 100dvh;
+            display: none;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 28px 14px 48px;
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        #letter-screen.is-visible {
+            display: flex;
+        }
+
+        #letter-screen.is-revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (min-width: 640px) {
+            #letter-screen {
+                padding: 48px 24px 64px;
+            }
+        }
+
+        .letter-card {
+            width: 100%;
+            max-width: 720px;
+            padding: 28px 22px;
+            position: relative;
+        }
+
+        @media (min-width: 640px) {
+            .letter-card {
+                padding: 52px 44px;
+            }
+        }
+
+        .letter-greeting {
+            font-size: clamp(2.25rem, 8vw, 3.1rem);
+            font-weight: 700;
+            line-height: 1.25;
+            margin-bottom: 24px;
+        }
+
+        .letter-body p {
+            font-size: 0.96rem;
+            line-height: 1.85;
+            color: #334155;
+            font-weight: 400;
+            margin-bottom: 18px;
+        }
+
+        @media (min-width: 640px) {
+            .letter-body p {
+                font-size: 1.02rem;
+                margin-bottom: 20px;
+            }
+        }
+
+        /* Subtle visual italic highlight only (exact text preserved) */
+        .soft-quote {
+            font-style: italic;
+            color: #5b21b6;
+        }
+
+        /* Scroll-fade-in animation for paragraphs */
+        .reveal-p {
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 0.75s ease, transform 0.75s ease;
+        }
+
+        .reveal-p.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Soft pastel divider above closing signature */
+        .pastel-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 30px 0 24px;
+        }
+
+        .pastel-divider .line {
+            flex: 1;
+            max-width: 110px;
+            height: 1.5px;
+            background: linear-gradient(90deg, transparent, rgba(192, 132, 252, 0.55), transparent);
+        }
+
+        .pastel-divider .icon {
+            font-size: 0.95rem;
+            opacity: 0.85;
+        }
+
+        .signature-block {
+            text-align: right;
+            margin-top: 8px;
+        }
+
+        .signature-text {
+            font-size: clamp(1.95rem, 7vw, 2.55rem);
+            font-weight: 700;
+            line-height: 1.35;
+        }
+
+        /* Subtle Replay Opening Ghost Button */
+        .replay-wrap {
+            margin-top: 34px;
+            text-align: center;
+        }
+
+        .replay-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 20px;
+            border-radius: 9999px;
+            border: 1px solid rgba(168, 85, 247, 0.32);
+            background: rgba(255, 255, 255, 0.45);
+            color: #7e22ce;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .replay-btn:hover {
+            background: rgba(255, 255, 255, 0.82);
+            border-color: rgba(168, 85, 247, 0.55);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(192, 132, 252, 0.22);
+        }
+
+        /* Soft Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.25);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(192, 132, 252, 0.48);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(168, 85, 247, 0.65);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Animated Bright Pastel Mesh Background -->
+    <div class="mesh-bg" aria-hidden="true">
+        <div class="mesh-blob blob-1"></div>
+        <div class="mesh-blob blob-2"></div>
+        <div class="mesh-blob blob-3"></div>
+        <div class="mesh-blob blob-4"></div>
+    </div>
+
+    <!-- Floating Magical Charms Container (z-index: 9999 floats OVER everything) -->
+    <div id="charms-container" aria-hidden="true"></div>
+
+    <!-- Entry Screen (Cover) -->
+    <section id="cover-screen" aria-label="Greeting Card Cover">
+        <div class="glass-panel cover-card">
+            <div class="crown-motif" aria-hidden="true">
+                <svg width="48" height="36" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 36L2 14L19 24L32 8L45 24L62 14L58 36H6Z" fill="url(#crownGrad)" stroke="rgba(255,255,255,0.9)" stroke-width="2" stroke-linejoin="round"/>
+                    <rect x="8" y="38" width="48" height="5" rx="2.5" fill="url(#crownGrad)"/>
+                    <circle cx="2" cy="12" r="2.5" fill="#f472b6"/>
+                    <circle cx="32" cy="5.5" r="3" fill="#c084fc"/>
+                    <circle cx="62" cy="12" r="2.5" fill="#f472b6"/>
+                    <defs>
+                        <linearGradient id="crownGrad" x1="2" y1="8" x2="62" y2="43" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#f9a8d4"/>
+                            <stop offset="0.5" stop-color="#d8b4fe"/>
+                            <stop offset="1" stop-color="#93c5fd"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <h1 class="font-script cover-title">For Bangaram ✨</h1>
+            <p class="cover-subtitle">A little note for you 💖</p>
+            <button type="button" id="open-btn" class="open-btn">Open Letter</button>
+        </div>
+    </section>
+
+    <!-- Letter Screen -->
+    <main id="letter-screen" aria-label="Letter for Bangaram">
+        <article class="glass-panel letter-card">
+            <h2 class="font-script letter-greeting reveal-p">Hello bangaram,</h2>
+
+            <div class="letter-body">
+                <p class="reveal-p">I know how important this website is for you, and I feel so lucky to be able to help you with it.</p>
+
+                <p class="reveal-p">I need to tell you one thing: initially, when you talked—even before we met—about what you want to do in life, like wanting to do your own business and not being interested in working under anyone, I felt that at this age, everyone feels like that and later in life, reality sets in. But no, nana, you are truly amazing, and you will achieve everything you want. I am telling you this after knowing you. For your age, you look after all your expenses yourself and you also help your mom. I can't even tell you how proud I am of you.</p>
+
+                <p class="reveal-p">I also want to tell you one more thing regarding this website. I started and tried to make it without telling you, really not to impress you or to compete with Anurag. I just got angry when you said your website work was not moving forward because this guy always talks about chilling, going out, and having fun instead of talking about work. I don't know, I just felt like he was taking advantage of you when you needed his expertise. Later, when I came to know that the domain was in his name, I was shocked—because even for the smallest thing, you would have to ask him, and he would have all the power and control over the website. That made me even angrier. I tried just to see if I could make a better version than the one we saw. I started it because I knew how you talked about it even before we met, and if I could help you in some way, I wanted to do it no matter what. I asked Rahul, and he was always ready to help me, and together, we made it real. The website is almost ready!</p>
+
+                <p class="reveal-p">Thinking about that makes me smile, especially when I remember those special two days. Picking you up in the morning, heading straight to the flat, and staying there on the 27th and 28th of October. Working together on the website, taking photos and videos of the car frames, uploading photos, and working on everything until 3 AM really felt like we were building it as a team. And also, after I dropped you off, I texted, <span class="soft-quote">"This is the best day I had in recent times"</span> ☺️.</p>
+
+                <p class="reveal-p">I still chuckle when I remember the moment I accidentally called it "our website," quickly corrected myself, and said "your website." You said, "No, it's okay, <span class="soft-quote">nuvvu mana website anochu</span>," which was such a sweet gesture and made me so happy!</p>
+
+                <p class="reveal-p">And bangaram, I like you so much. I know you might feel like, "In such a short time, how can I like you this much?" I really don't have an answer for it, and this has never happened to me before. I will do whatever is in my power to make you happy, or even help you in any way possible. I will do it no matter what.</p>
+
+                <p class="reveal-p">See, we don't know what happens in the future, but my wish is that even if I am not there with you, I don't want you to depend on anyone for anything. That's why I asked Rahul to make an admin panel that makes any change—even a single text on the website—easy to edit, and it became real. I also asked Rahul to make a detailed guidebook for the whole website for any changes needed. This guidebook will help you in every way possible so you can solve problems on your own without anyone's help.</p>
+
+                <p class="reveal-p">(I hope I didn't say anything wrong. If I said anything wrong unknowingly, I am sorry.)</p>
+
+                <p class="reveal-p">So bangaram, wishing you good luck and all the best for your website launch!! It's going to be great. Remember, no matter what, I am always here for you. Just one request: please reply to me faster on WhatsApp! 🫠😅</p>
+            </div>
+
+            <div class="pastel-divider reveal-p" aria-hidden="true">
+                <span class="line"></span>
+                <span class="icon">✨</span>
+                <span class="line"></span>
+            </div>
+
+            <div class="signature-block reveal-p">
+                <div class="font-script signature-text">Yours lovingly,<br>Bongadam 😘</div>
+            </div>
+
+            <div class="replay-wrap reveal-p">
+                <button type="button" id="replay-btn" class="replay-btn">Replay Opening ✨</button>
+            </div>
+        </article>
+    </main>
+
+    <script>
+        (function () {
+            const charmsContainer = document.getElementById('charms-container');
+            const coverScreen = document.getElementById('cover-screen');
+            const letterScreen = document.getElementById('letter-screen');
+            const openBtn = document.getElementById('open-btn');
+            const replayBtn = document.getElementById('replay-btn');
+            const revealItems = Array.from(document.querySelectorAll('.reveal-p'));
+
+            const charmEmojis = ['✨', '🦋', '🌸', '💖', '⭐'];
+            const totalCharms = 24;
+
+            /* Generate continuous upward-floating charms layered over everything */
+            function initFloatingCharms() {
+                charmsContainer.innerHTML = '';
+                for (let i = 0; i < totalCharms; i++) {
+                    const el = document.createElement('span');
+                    el.className = 'charm';
+                    el.textContent = charmEmojis[Math.floor(Math.random() * charmEmojis.length)];
+
+                    const size = (Math.random() * 0.85 + 0.95).toFixed(2);
+                    const left = (Math.random() * 96 + 1).toFixed(2);
+                    const duration = (Math.random() * 10 + 11).toFixed(2);
+                    const delay = (-Math.random() * 16).toFixed(2);
+                    const maxOpacity = (Math.random() * 0.30 + 0.55).toFixed(2);
+                    const sway1 = Math.round((Math.random() * 36) - 18);
+                    const sway2 = Math.round((Math.random() * 36) - 18);
+                    const sway3 = Math.round((Math.random() * 30) - 15);
+
+                    el.style.left = left + 'vw';
+                    el.style.fontSize = size + 'rem';
+                    el.style.setProperty('--duration', duration + 's');
+                    el.style.setProperty('--delay', delay + 's');
+                    el.style.setProperty('--max-opacity', maxOpacity);
+                    el.style.setProperty('--sway-1', sway1 + 'px');
+                    el.style.setProperty('--sway-2', sway2 + 'px');
+                    el.style.setProperty('--sway-3', sway3 + 'px');
+
+                    charmsContainer.appendChild(el);
+                }
+            }
+
+            /* Delicate burst of sparkles & hearts on Open Letter click */
+            function triggerBurst(originX, originY) {
+                const burstSymbols = ['✨', '💖', '🌸', '⭐', '🦋'];
+                const count = 20;
+
+                for (let i = 0; i < count; i++) {
+                    const particle = document.createElement('span');
+                    particle.className = 'burst-charm';
+                    particle.textContent = burstSymbols[i % burstSymbols.length];
+
+                    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+                    const distance = 75 + Math.random() * 115;
+                    const tx = Math.cos(angle) * distance;
+                    const ty = Math.sin(angle) * distance - 24;
+                    const rot = Math.round((Math.random() - 0.5) * 90) + 'deg';
+
+                    particle.style.left = originX + 'px';
+                    particle.style.top = originY + 'px';
+                    particle.style.setProperty('--tx', tx.toFixed(1) + 'px');
+                    particle.style.setProperty('--ty', ty.toFixed(1) + 'px');
+                    particle.style.setProperty('--rot', rot);
+                    particle.style.fontSize = (0.95 + Math.random() * 0.75).toFixed(2) + 'rem';
+
+                    document.body.appendChild(particle);
+                    setTimeout(() => particle.remove(), 1200);
+                }
+            }
+
+            /* Scroll fade-in observer for letter paragraphs */
+            let observer = null;
+            function setupObserver() {
+                if (observer) {
+                    observer.disconnect();
+                }
+
+                if ('IntersectionObserver' in window) {
+                    observer = new IntersectionObserver((entries) => {
+                        entries.forEach((entry) => {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add('in-view');
+                                observer.unobserve(entry.target);
+                            }
+                        });
+                    }, {
+                        threshold: 0.08,
+                        rootMargin: '0px 0px -24px 0px'
+                    });
+
+                    revealItems.forEach((item, index) => {
+                        if (index < 3) {
+                            setTimeout(() => item.classList.add('in-view'), index * 110);
+                        } else {
+                            observer.observe(item);
+                        }
+                    });
+                } else {
+                    revealItems.forEach((item) => item.classList.add('in-view'));
+                }
+            }
+
+            /* Open Letter Transition */
+            function openLetter() {
+                const rect = openBtn.getBoundingClientRect();
+                triggerBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+                coverScreen.classList.add('is-leaving');
+
+                setTimeout(() => {
+                    coverScreen.style.display = 'none';
+                    letterScreen.classList.add('is-visible');
+                    window.scrollTo({ top: 0, behavior: 'auto' });
+
+                    requestAnimationFrame(() => {
+                        requestAnimationFrame(() => {
+                            letterScreen.classList.add('is-revealed');
+                            setupObserver();
+                        });
+                    });
+                }, 620);
+            }
+
+            /* Replay Opening Transition */
+            function replayOpening() {
+                letterScreen.classList.remove('is-revealed');
+
+                setTimeout(() => {
+                    letterScreen.classList.remove('is-visible');
+                    revealItems.forEach((item) => item.classList.remove('in-view'));
+                    window.scrollTo({ top: 0, behavior: 'auto' });
+
+                    coverScreen.style.display = 'flex';
+                    requestAnimationFrame(() => {
+                        requestAnimationFrame(() => {
+                            coverScreen.classList.remove('is-leaving');
+                        });
+                    });
+                }, 550);
+            }
+
+            openBtn.addEventListener('click', openLetter);
+            replayBtn.addEventListener('click', replayOpening);
+            initFloatingCharms();
+        })();
+    </script>
+</body>
+</html>
